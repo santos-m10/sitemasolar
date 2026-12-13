@@ -1,0 +1,5 @@
+Texturas dos planetas e do Sol: coleção usada no projeto threex.planets (github.com/jeromeetienne/threex.planets),
+baseada nos mapas de James Hastings-Trew (planetpixelemporium.com), criados a partir de dados astronômicos reais.
+Redimensionadas para 1024 px (pasta raiz) e 512 px (pasta lo/, usada em dispositivos modestos).
+IMPORTANTE: confirme os termos de uso antes de publicar o site ou usar comercialmente.
+Para trocar por imagens da NASA, substitua os arquivos mantendo os mesmos nomes (ex.: terra.jpg).

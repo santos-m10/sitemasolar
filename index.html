@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema Solar: uma viagem interativa</title>
+  <meta name="description" content="Viaje pelos oito planetas do Sistema Solar com uma simulação 3D integrada a seções detalhadas sobre cada mundo.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#inicio">Sistema Solar</a>
+    <nav aria-label="Seções"><a href="#viagem">Viagem</a><a href="#fontes">Fontes</a></nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero" data-foco="">
+      <div class="hero-sol" aria-hidden="true"><canvas id="sol-hero" width="640" height="640"></canvas></div>
+      <h1 class="entra" style="--d:.1s">Oito mundos em volta de uma estrela</h1>
+      <p class="entra" style="--d:.35s">Role a página para viajar do Sol até Netuno. A simulação acompanha cada parada, e você pode girar, aproximar ou clicar em qualquer planeta.</p>
+      <a class="botao entra" style="--d:.6s" href="#viagem">Começar a viagem</a>
+    </section>
+
+    <section id="viagem" class="viagem">
+      <div class="palco-fixo">
+        <div id="palco" class="palco">
+          <canvas id="cena" aria-label="Simulação 3D do Sistema Solar. Arraste para girar e clique em um planeta."></canvas>
+          <div id="tooltip" class="tooltip" hidden></div>
+          <div class="controles" id="controles">
+            <button id="btn-pausa" type="button" aria-pressed="false">Pausar órbitas</button>
+            <label>Velocidade <input id="velocidade" type="range" min="0.2" max="4" step="0.1" value="1"></label>
+            <button id="btn-menos" type="button" aria-label="Afastar">−</button>
+            <button id="btn-mais" type="button" aria-label="Aproximar">+</button>
+            <button id="btn-visao" type="button">Visão geral</button>
+            <label class="qual">Qualidade
+              <select id="qualidade"><option value="auto">Auto</option><option value="alto">Alta</option><option value="medio">Média</option><option value="baixo">Baixa</option></select>
+            </label>
+          </div>
+          <div id="chips" class="chips" role="tablist" aria-label="Escolher planeta"></div>
+        </div>
+      </div>
+      <div id="roteiro" class="roteiro">
+        <p class="aviso-3d">A simulação 3D não pôde ser carregada (sem conexão ou sem WebGL). Todo o conteúdo abaixo continua disponível.</p>
+      </div>
+    </section>
+
+    <section id="fontes" class="fontes" data-foco="">
+      <h2>Fontes e observações</h2>
+      <p>Os dados seguem as fichas técnicas dos planetas da NASA (nssdc.gsfc.nasa.gov/planetary/factsheet) e são valores arredondados ou aproximados. Temperaturas são médias ou faixas que variam com a altitude e a região. O número de luas cresce a cada nova descoberta: confira o total atual em science.nasa.gov/solar-system/moons.</p>
+      <p>Distâncias e tamanhos da simulação foram ajustados para caber na tela. Os retratos e as texturas vêm de mapas astronômicos (veja <code>assets/textures/CREDITOS.txt</code>). Para usar fotos da NASA, preencha o campo <code>foto</code> de cada planeta em <code>js/data.js</code>.</p>
+    </section>
+  </main>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/globo.js"></script>
+  <script defer src="js/scene.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
